@@ -1,0 +1,2287 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gelato do Sol | Sorvetes Artesanais</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ===== VARIÁVEIS E RESET ===== */
+        :root {
+            /* Cores Vibrantes */
+            --primary: #FF3366;
+            --primary-dark: #E62E5C;
+            --secondary: #FF9E40;
+            --accent: #FF66A3;
+            --accent-light: #FFB6C1;
+            --success: #2ECC71;
+            --warning: #F39C12;
+            --text-dark: #2D3748;
+            --text-light: #718096;
+            --bg-light: #FFF5F7;
+            --bg-white: #FFFFFF;
+            --shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            --shadow-hover: 0 10px 25px rgba(0, 0, 0, 0.15);
+            --gradient-primary: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            --gradient-accent: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+            border: 8px solid var(--primary);
+            min-height: 100vh;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        h1 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+        }
+
+        h2 {
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            margin-bottom: 1.5rem;
+        }
+
+        h3 {
+            font-size: clamp(1.25rem, 3vw, 1.75rem);
+        }
+
+        p {
+            margin-bottom: 1rem;
+            font-size: 1rem;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.3s ease;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            font-family: inherit;
+            transition: all 0.3s ease;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        section {
+            padding: 3rem 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .section-subtitle {
+            color: var(--primary);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+            display: block;
+            font-size: 0.9rem;
+        }
+
+        /* ===== COMPONENTES ===== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: var(--gradient-primary);
+            color: white;
+            box-shadow: var(--shadow);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .btn-secondary {
+            background: var(--gradient-accent);
+            color: white;
+            box-shadow: var(--shadow);
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .badge-popular {
+            background: var(--gradient-primary);
+            color: white;
+        }
+
+        .badge-new {
+            background: var(--gradient-accent);
+            color: white;
+        }
+
+        .badge-vegan {
+            background: var(--success);
+            color: white;
+        }
+
+        /* ===== HEADER ANIMADO ===== */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            transition: all 0.4s ease;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+            transition: all 0.4s ease;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo-icon {
+            color: var(--primary);
+            font-size: 1.5rem;
+            transition: all 0.4s ease;
+        }
+
+        .logo-text {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 800;
+            font-size: 1.5rem;
+            background: var(--gradient-primary);
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            transition: all 0.4s ease;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .nav-link {
+            font-weight: 600;
+            position: relative;
+            padding: 0.5rem 0;
+            font-size: 0.9rem;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient-primary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            font-size: 1.25rem;
+            color: var(--text-dark);
+        }
+
+        /* Estilos para o header animado */
+        .header-scroll-1 {
+            background: rgba(255, 214, 224, 0.95);
+            box-shadow: 0 5px 15px rgba(255, 51, 102, 0.2);
+        }
+
+        .header-scroll-1 .logo-icon {
+            color: var(--primary-dark);
+        }
+
+        .header-scroll-2 {
+            background: rgba(255, 245, 247, 0.95);
+            box-shadow: 0 5px 15px rgba(255, 102, 163, 0.2);
+        }
+
+        .header-scroll-2 .logo-text {
+            background: var(--gradient-accent);
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .header-scroll-3 {
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 5px 15px rgba(255, 158, 64, 0.2);
+        }
+
+        .header-scroll-3 .header-content {
+            padding: 0.5rem 0;
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1560008581-09826d1de69e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1740&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 8rem 0 4rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* ===== CONSTRUTOR ===== */
+        .builder {
+            background: var(--bg-white);
+        }
+
+        .builder-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        @media (min-width: 992px) {
+            .builder-container {
+                grid-template-columns: 1fr 350px;
+            }
+        }
+
+        .builder-step {
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: white;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+        }
+
+        .step-title {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 2px solid var(--bg-light);
+        }
+
+        .step-number {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: var(--gradient-primary);
+            color: white;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        .gram-slider-container {
+            margin-bottom: 1rem;
+        }
+
+        .gram-display {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+
+        .gram-value {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .gram-slider {
+            width: 100%;
+            height: 6px;
+            border-radius: 3px;
+            background: var(--bg-light);
+            outline: none;
+            appearance: none;
+        }
+
+        .gram-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--primary);
+            cursor: pointer;
+            box-shadow: var(--shadow);
+        }
+
+        .gram-slider::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--primary);
+            cursor: pointer;
+            border: none;
+            box-shadow: var(--shadow);
+        }
+
+        .gram-presets {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+
+        .gram-preset {
+            padding: 0.5rem 1rem;
+            background-color: var(--bg-light);
+            border-radius: 50px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .gram-preset:hover {
+            background-color: var(--accent-light);
+            color: white;
+        }
+
+        .gram-preset.active {
+            background: var(--gradient-primary);
+            color: white;
+        }
+
+        /* Sabores */
+        .flavors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 1rem;
+        }
+
+        .flavor-card {
+            text-align: center;
+            cursor: pointer;
+            border-radius: 10px;
+            padding: 1rem;
+            background: white;
+            border: 2px solid var(--bg-light);
+            transition: all 0.3s ease;
+        }
+
+        .flavor-card:hover {
+            border-color: var(--accent-light);
+            transform: translateY(-5px);
+        }
+
+        .flavor-card.selected {
+            background: var(--gradient-primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .flavor-image {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            margin: 0 auto 0.5rem;
+            background-color: var(--bg-white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border: 2px solid var(--bg-light);
+        }
+
+        .flavor-card.selected .flavor-image {
+            border-color: white;
+        }
+
+        .flavor-image i {
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+
+        .flavor-card.selected .flavor-image i {
+            color: white;
+        }
+
+        .flavor-name {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+            font-size: 0.9rem;
+        }
+
+        .flavor-price {
+            font-size: 0.8rem;
+            opacity: 0.8;
+        }
+
+        /* Toppings */
+        .toppings-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 1rem;
+        }
+
+        .topping-card {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem;
+            border-radius: 10px;
+            background: white;
+            border: 2px solid var(--bg-light);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .topping-card:hover {
+            border-color: var(--accent-light);
+            transform: translateY(-5px);
+        }
+
+        .topping-card.selected {
+            background: var(--gradient-primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .topping-icon {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background-color: var(--bg-white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            border: 1px solid var(--bg-light);
+        }
+
+        .topping-card.selected .topping-icon {
+            border-color: white;
+        }
+
+        .topping-icon i {
+            font-size: 1rem;
+            color: var(--primary);
+        }
+
+        .topping-card.selected .topping-icon i {
+            color: white;
+        }
+
+        .topping-info {
+            flex: 1;
+        }
+
+        .topping-name {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+            font-size: 0.9rem;
+        }
+
+        .topping-price {
+            font-size: 0.8rem;
+            opacity: 0.8;
+        }
+
+        /* Complementos */
+        .complements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 1rem;
+        }
+
+        .complement-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem;
+            border-radius: 10px;
+            background: white;
+            border: 2px solid var(--bg-light);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .complement-card:hover {
+            border-color: var(--accent-light);
+            transform: translateY(-5px);
+        }
+
+        .complement-card.selected {
+            background: var(--gradient-primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .complement-icon {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background-color: var(--bg-white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            border: 1px solid var(--bg-light);
+        }
+
+        .complement-card.selected .complement-icon {
+            border-color: white;
+        }
+
+        .complement-icon i {
+            font-size: 1rem;
+            color: var(--primary);
+        }
+
+        .complement-card.selected .complement-icon i {
+            color: white;
+        }
+
+        .complement-info {
+            flex: 1;
+            text-align: center;
+        }
+
+        .complement-name {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+            font-size: 0.9rem;
+        }
+
+        .complement-price {
+            font-size: 0.8rem;
+            opacity: 0.8;
+            margin-bottom: 0.5rem;
+        }
+
+        .complement-quantity {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .quantity-btn {
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            background: var(--bg-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .complement-card.selected .quantity-btn {
+            background: rgba(255, 255, 255, 0.3);
+            color: white;
+        }
+
+        .quantity-value {
+            font-weight: 600;
+            min-width: 20px;
+            text-align: center;
+        }
+
+        /* Embalagem */
+        .packaging-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .packaging-option {
+            text-align: center;
+            padding: 1rem;
+            border-radius: 10px;
+            background: white;
+            border: 2px solid var(--bg-light);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .packaging-option:hover {
+            border-color: var(--accent-light);
+            transform: translateY(-5px);
+        }
+
+        .packaging-option.selected {
+            background: var(--gradient-primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .packaging-icon {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Resumo do Pedido */
+        .order-summary {
+            position: sticky;
+            top: 100px;
+        }
+
+        .summary-items {
+            margin-bottom: 1.5rem;
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.75rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid var(--bg-light);
+        }
+
+        .summary-item.total {
+            font-weight: 700;
+            font-size: 1.25rem;
+            border-top: 2px solid var(--bg-light);
+            padding-top: 0.75rem;
+            margin-top: 0.75rem;
+            border-bottom: none;
+        }
+
+        .summary-item.discount {
+            color: var(--success);
+        }
+
+        .cupon-section {
+            margin-bottom: 1.5rem;
+        }
+
+        .cupon-input {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .cupon-input input {
+            flex: 1;
+            padding: 0.75rem;
+            border: 1px solid var(--bg-light);
+            border-radius: 50px;
+            font-family: inherit;
+        }
+
+        .cupon-message {
+            font-size: 0.8rem;
+            min-height: 20px;
+        }
+
+        .cupon-message.success {
+            color: var(--success);
+        }
+
+        .cupon-message.error {
+            color: var(--primary);
+        }
+
+        .delivery-options {
+            margin-bottom: 1.5rem;
+        }
+
+        .delivery-option {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.75rem;
+            padding: 0.75rem;
+            border-radius: 10px;
+            background: var(--bg-light);
+            cursor: pointer;
+        }
+
+        .delivery-option.selected {
+            background: var(--gradient-primary);
+            color: white;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            padding: 1rem;
+            font-size: 1.1rem;
+            margin-top: 1rem;
+        }
+
+        /* ===== CARDÁPIO ===== */
+        .menu {
+            background: var(--bg-light);
+        }
+
+        .menu-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .menu-tab {
+            padding: 0.5rem 1rem;
+            background: white;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow);
+            font-size: 0.9rem;
+        }
+
+        .menu-tab.active {
+            background: var(--gradient-primary);
+            color: white;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .menu-item {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .menu-item-img {
+            height: 150px;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        .menu-item-content {
+            padding: 1rem;
+        }
+
+        .menu-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 0.5rem;
+        }
+
+        .menu-item-name {
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .menu-item-price {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 1.1rem;
+        }
+
+        .menu-item-desc {
+            color: var(--text-light);
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .menu-item-badges {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* ===== SOBRE ===== */
+        .about {
+            background: var(--bg-white);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        @media (min-width: 768px) {
+            .about-content {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .about-image {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+
+        .about-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23FF3366' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
+            z-index: 1;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+
+        .about-text h2 {
+            margin-bottom: 1rem;
+        }
+
+        .about-features {
+            margin-top: 1.5rem;
+        }
+
+        .about-feature {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .about-feature i {
+            color: var(--primary);
+            font-size: 1rem;
+        }
+
+        /* ===== CONTATO ===== */
+        .contact {
+            background: var(--bg-light);
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        @media (min-width: 768px) {
+            .contact-content {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+        }
+
+        .contact-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--gradient-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+
+        .contact-form {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--bg-light);
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+
+        textarea.form-control {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--text-dark);
+            color: white;
+            padding: 3rem 0 1.5rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: white;
+        }
+
+        .footer-section p {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .footer-section a {
+            color: rgba(255, 255, 255, 0.7);
+            display: block;
+            margin-bottom: 0.5rem;
+            transition: color 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .footer-section a:hover {
+            color: white;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 0.75rem;
+            margin-top: 1rem;
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.9rem;
+        }
+
+        /* ===== BOTÃO WHATSAPP ===== */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 1.5rem;
+            right: 1.5rem;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: #25D366;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            box-shadow: 0 5px 15px rgba(37, 211, 102, 0.4);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+        }
+
+        /* ===== DECORAÇÃO COM FRUTAS ===== */
+        .fruit-decoration {
+            position: absolute;
+            z-index: 0;
+            opacity: 0.7;
+        }
+
+        .fruit-1 {
+            top: 10%;
+            left: 5%;
+            font-size: 2rem;
+            color: var(--primary);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .fruit-2 {
+            top: 15%;
+            right: 8%;
+            font-size: 1.5rem;
+            color: var(--secondary);
+            animation: float 8s ease-in-out infinite;
+        }
+
+        .fruit-3 {
+            bottom: 20%;
+            left: 10%;
+            font-size: 1.8rem;
+            color: var(--accent);
+            animation: float 7s ease-in-out infinite;
+        }
+
+        .fruit-4 {
+            bottom: 15%;
+            right: 5%;
+            font-size: 2.2rem;
+            color: var(--primary);
+            animation: float 9s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(0);
+            }
+            50% {
+                transform: translateY(-20px) rotate(10deg);
+            }
+            100% {
+                transform: translateY(0) rotate(0);
+            }
+        }
+
+        /* ===== RESPONSIVIDADE ===== */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: white;
+                flex-direction: column;
+                padding: 1rem;
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero-btns {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .packaging-options {
+                grid-template-columns: 1fr;
+            }
+
+            .flavors-grid {
+                grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            }
+
+            .toppings-grid, .complements-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .whatsapp-float {
+                bottom: 1rem;
+                right: 1rem;
+                width: 45px;
+                height: 45px;
+                font-size: 1.1rem;
+            }
+
+            .fruit-decoration {
+                display: none;
+            }
+        }
+
+        /* ===== ANIMAÇÕES ===== */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.5s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Decoração com frutas -->
+    <div class="fruit-decoration fruit-1">
+        <i class="fas fa-strawberry"></i>
+    </div>
+    <div class="fruit-decoration fruit-2">
+        <i class="fas fa-lemon"></i>
+    </div>
+    <div class="fruit-decoration fruit-3">
+        <i class="fas fa-apple-alt"></i>
+    </div>
+    <div class="fruit-decoration fruit-4">
+        <i class="fas fa-cherry"></i>
+    </div>
+
+    <!-- Header -->
+    <header id="main-header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-ice-cream logo-icon"></i>
+                    <span class="logo-text">Gelato do Sol</span>
+                </div>
+                <nav class="nav-links">
+                    <a href="#home" class="nav-link">Início</a>
+                    <a href="#cardapio" class="nav-link">Cardápio</a>
+                    <a href="#construtor" class="nav-link">Monte Seu Sorvete</a>
+                    <a href="#sobre" class="nav-link">Sobre</a>
+                    <a href="#contato" class="nav-link">Contato</a>
+                </nav>
+                <button class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Os Melhores Sorvetes Artesanais</h1>
+                <p>Monte seu sorvete personalizado com sabores incríveis e toppings deliciosos. Fresco, cremoso e feito na hora!</p>
+                <div class="hero-btns">
+                    <a href="#construtor" class="btn btn-primary">Monte Seu Sorvete</a>
+                    <a href="#cardapio" class="btn btn-secondary">Ver Cardápio</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cardápio -->
+    <section class="menu" id="cardapio">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Nossas Delícias</span>
+                <h2>Cardápio Premium</h2>
+                <p>Descubra nossos sabores exclusivos feitos com ingredientes selecionados</p>
+            </div>
+            <div class="menu-tabs">
+                <div class="menu-tab active">Todos</div>
+                <div class="menu-tab">Mais Populares</div>
+                <div class="menu-tab">Sem Lactose</div>
+                <div class="menu-tab">Veganos</div>
+            </div>
+            <div class="menu-grid">
+                <div class="menu-item fade-in">
+                    <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=872&q=80" alt="Sorvete de Morango" class="menu-item-img">
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <h3 class="menu-item-name">Morango Fresco</h3>
+                            <div class="menu-item-price">R$ 12,90</div>
+                        </div>
+                        <div class="menu-item-badges">
+                            <span class="badge badge-popular">Popular</span>
+                        </div>
+                        <p class="menu-item-desc">Feito com morangos frescos selecionados, cremoso e delicioso.</p>
+                        <button class="btn btn-outline add-to-builder" data-flavor-id="1">Adicionar</button>
+                    </div>
+                </div>
+                <div class="menu-item fade-in">
+                    <img src="https://images.unsplash.com/photo-1570197788417-0e82375c9371?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=786&q=80" alt="Sorvete de Chocolate" class="menu-item-img">
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <h3 class="menu-item-name">Chocolate Belga</h3>
+                            <div class="menu-item-price">R$ 14,90</div>
+                        </div>
+                        <div class="menu-item-badges">
+                            <span class="badge badge-popular">Popular</span>
+                        </div>
+                        <p class="menu-item-desc">Chocolate belga premium com textura cremosa e sabor intenso.</p>
+                        <button class="btn btn-outline add-to-builder" data-flavor-id="2">Adicionar</button>
+                    </div>
+                </div>
+                <div class="menu-item fade-in">
+                    <img src="https://images.unsplash.com/photo-15170997721e-8c8af9411f25?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=870&q=80" alt="Sorvete de Baunilha" class="menu-item-img">
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <h3 class="menu-item-name">Baunilha Bourbon</h3>
+                            <div class="menu-item-price">R$ 11,90</div>
+                        </div>
+                        <p class="menu-item-desc">Baunilha bourbon de Madagascar com sabor suave e aromático.</p>
+                        <button class="btn btn-outline add-to-builder" data-flavor-id="3">Adicionar</button>
+                    </div>
+                </div>
+                <div class="menu-item fade-in">
+                    <img src="https://images.unsplash.com/photo-1488900128323-21503983a07e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=774&q=80" alt="Sorvete de Coco" class="menu-item-img">
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <h3 class="menu-item-name">Coco Cremoso</h3>
+                            <div class="menu-item-price">R$ 13,90</div>
+                        </div>
+                        <p class="menu-item-desc">Coco natural ralado na hora, cremoso e refrescante.</p>
+                        <button class="btn btn-outline add-to-builder" data-flavor-id="5">Adicionar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Construtor -->
+    <section class="builder" id="construtor">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Personalização</span>
+                <h2>Monte Seu Sorvete</h2>
+                <p>Crie a combinação perfeita de sabores e toppings</p>
+            </div>
+            <div class="builder-container">
+                <div class="builder-steps">
+                    <!-- Passo 1: Gramatura -->
+                    <div class="builder-step fade-in">
+                        <div class="step-title">
+                            <div class="step-number">1</div>
+                            <h3>Escolha a Quantidade</h3>
+                        </div>
+                        <div class="gram-slider-container">
+                            <div class="gram-display">
+                                <span>Quantidade:</span>
+                                <span class="gram-value" id="gram-value">150g</span>
+                            </div>
+                            <input type="range" min="100" max="500" value="150" class="gram-slider" id="gram-slider">
+                        </div>
+                        <div class="gram-presets">
+                            <div class="gram-preset" data-grams="100">100g</div>
+                            <div class="gram-preset active" data-grams="150">150g</div>
+                            <div class="gram-preset" data-grams="200">200g</div>
+                            <div class="gram-preset" data-grams="300">300g</div>
+                            <div class="gram-preset" data-grams="500">500g</div>
+                        </div>
+                    </div>
+
+                    <!-- Passo 2: Sabores -->
+                    <div class="builder-step fade-in">
+                        <div class="step-title">
+                            <div class="step-number">2</div>
+                            <h3>Escolha os Sabores</h3>
+                        </div>
+                        <div class="flavors-grid" id="flavors-grid">
+                            <!-- Os sabores serão inseridos via JavaScript -->
+                        </div>
+                    </div>
+
+                    <!-- Passo 3: Toppings -->
+                    <div class="builder-step fade-in">
+                        <div class="step-title">
+                            <div class="step-number">3</div>
+                            <h3>Adicione Toppings</h3>
+                        </div>
+                        <div class="toppings-grid" id="toppings-grid">
+                            <!-- Os toppings serão inseridos via JavaScript -->
+                        </div>
+                    </div>
+
+                    <!-- Passo 4: Complementos -->
+                    <div class="builder-step fade-in">
+                        <div class="step-title">
+                            <div class="step-number">4</div>
+                            <h3>Complementos</h3>
+                        </div>
+                        <div class="complements-grid" id="complements-grid">
+                            <!-- Os complementos serão inseridos via JavaScript -->
+                        </div>
+                    </div>
+
+                    <!-- Passo 5: Embalagem -->
+                    <div class="builder-step fade-in">
+                        <div class="step-title">
+                            <div class="step-number">5</div>
+                            <h3>Escolha a Embalagem</h3>
+                        </div>
+                        <div class="packaging-options">
+                            <div class="packaging-option selected" data-packaging="normal">
+                                <div class="packaging-icon">
+                                    <i class="fas fa-ice-cream"></i>
+                                </div>
+                                <h3>Normal</h3>
+                                <p>Grátis</p>
+                            </div>
+                            <div class="packaging-option" data-packaging="premium">
+                                <div class="packaging-icon">
+                                    <i class="fas fa-gem"></i>
+                                </div>
+                                <h3>Premium</h3>
+                                <p>R$ 2,50</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Resumo do Pedido -->
+                <div class="order-summary card fade-in">
+                    <h3>Resumo do Pedido</h3>
+                    
+                    <div class="summary-items">
+                        <div class="summary-item">
+                            <span>Sabores (0g):</span>
+                            <span id="flavors-price">R$ 0,00</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Toppings:</span>
+                            <span id="toppings-price">R$ 0,00</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Complementos:</span>
+                            <span id="complements-price">R$ 0,00</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Embalagem:</span>
+                            <span id="packaging-price">R$ 0,00</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Subtotal:</span>
+                            <span id="subtotal-price">R$ 0,00</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Taxa de entrega:</span>
+                            <span id="delivery-price">R$ 0,00</span>
+                        </div>
+                        <div class="summary-item discount">
+                            <span>Desconto:</span>
+                            <span id="discount-price">R$ 0,00</span>
+                        </div>
+                        <div class="summary-item total">
+                            <span>Total:</span>
+                            <span id="total-price">R$ 0,00</span>
+                        </div>
+                    </div>
+
+                    <!-- Cupom -->
+                    <div class="cupon-section">
+                        <div class="cupon-input">
+                            <input type="text" id="cupon-input" placeholder="Código do cupom">
+                            <button class="btn btn-outline" id="apply-cupon">Aplicar</button>
+                        </div>
+                        <div class="cupon-message" id="cupon-message"></div>
+                    </div>
+
+                    <!-- Entrega -->
+                    <div class="delivery-options">
+                        <h3>Entrega</h3>
+                        <div class="delivery-option selected" data-delivery="pickup">
+                            <i class="fas fa-store"></i>
+                            <span>Retirar na loja</span>
+                        </div>
+                        <div class="delivery-option" data-delivery="delivery">
+                            <i class="fas fa-motorcycle"></i>
+                            <span>Entrega (R$ 8,00)</span>
+                        </div>
+                    </div>
+
+                    <!-- Checkout -->
+                    <button class="btn btn-primary checkout-btn" id="checkout-btn">
+                        Finalizar Pedido
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sobre -->
+    <section class="about" id="sobre">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Nossa História</span>
+                <h2>Sobre a Gelato do Sol</h2>
+            </div>
+            <div class="about-content">
+                <div class="about-image fade-in">
+                    <img src="https://images.unsplash.com/photo-1563245372-f21724e3856d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=870&q=80" alt="Sorveteria Gelato do Sol">
+                </div>
+                <div class="about-text fade-in">
+                    <h2>Uma Experiência Única em Sorvetes</h2>
+                    <p>Desde 2010, a Gelato do Sol traz para você os melhores sorvetes artesanais, feitos com ingredientes frescos e selecionados. Nossa missão é proporcionar momentos de felicidade através de sabores autênticos e texturas incríveis.</p>
+                    <p>Utilizamos apenas frutas da estação, chocolate belga premium e baunilha de Madagascar para garantir a qualidade excepcional de nossos produtos.</p>
+                    <div class="about-features">
+                        <div class="about-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Ingredientes 100% naturais</span>
+                        </div>
+                        <div class="about-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Produção artesanal diária</span>
+                        </div>
+                        <div class="about-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Opções veganas e sem lactose</span>
+                        </div>
+                        <div class="about-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Entrega em toda a cidade</span>
+                        </div>
+                    </div>
+                    <a href="#contato" class="btn btn-primary">Visite Nossa Loja</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contato -->
+    <section class="contact" id="contato">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Fale Conosco</span>
+                <h2>Entre em Contato</h2>
+                <p>Estamos sempre prontos para atender você da melhor forma</p>
+            </div>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item fade-in">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div>
+                            <h3>Endereço</h3>
+                            <p>Rua dos Sabores, 123<br>Jardim das Delícias<br>São Paulo - SP</p>
+                        </div>
+                    </div>
+                    <div class="contact-item fade-in">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div>
+                            <h3>Telefone</h3>
+                            <p>(11) 9999-9999<br>(11) 8888-8888</p>
+                        </div>
+                    </div>
+                    <div class="contact-item fade-in">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div>
+                            <h3>E-mail</h3>
+                            <p>contato@gelatodosol.com<br>pedidos@gelatodosol.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-item fade-in">
+                        <div class="contact-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div>
+                            <h3>Horário de Funcionamento</h3>
+                            <p>Segunda a Sábado: 10h - 22h<br>Domingo: 12h - 20h</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form fade-in">
+                    <h3>Envie uma Mensagem</h3>
+                    <form>
+                        <div class="form-group">
+                            <input type="text" class="form-control" placeholder="Seu nome" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" class="form-control" placeholder="Seu e-mail" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" class="form-control" placeholder="Assunto" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea class="form-control" placeholder="Sua mensagem" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Enviar Mensagem</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Gelato do Sol</h3>
+                    <p>Os melhores sorvetes artesanais da cidade, feitos com amor e ingredientes selecionados para proporcionar uma experiência única.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Links Rápidos</h3>
+                    <a href="#home">Início</a>
+                    <a href="#cardapio">Cardápio</a>
+                    <a href="#construtor">Monte Seu Sorvete</a>
+                    <a href="#sobre">Sobre</a>
+                    <a href="#contato">Contato</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Horário de Funcionamento</h3>
+                    <p>Segunda a Sábado: 10h - 22h</p>
+                    <p>Domingo: 12h - 20h</p>
+                    <p>Feriados: 14h - 18h</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Newsletter</h3>
+                    <p>Inscreva-se para receber novidades e promoções exclusivas.</p>
+                    <form>
+                        <div class="form-group">
+                            <input type="email" class="form-control" placeholder="Seu e-mail" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Inscrever</button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Gelato do Sol. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Botão WhatsApp Flutuante -->
+    <a href="#" class="whatsapp-float">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        // Dados do menu
+        const menuData = {
+            flavors: [
+                { id: 1, name: "Morango", icon: "fas fa-stroopwafel", pricePerGram: 0.035 },
+                { id: 2, name: "Chocolate", icon: "fas fa-stroopwafel", pricePerGram: 0.038 },
+                { id: 3, name: "Baunilha", icon: "fas fa-stroopwafel", pricePerGram: 0.035 },
+                { id: 4, name: "Limão", icon: "fas fa-stroopwafel", pricePerGram: 0.035 },
+                { id: 5, name: "Coco", icon: "fas fa-stroopwafel", pricePerGram: 0.036 },
+                { id: 6, name: "Menta", icon: "fas fa-stroopwafel", pricePerGram: 0.036 },
+                { id: 7, name: "Cookies", icon: "fas fa-stroopwafel", pricePerGram: 0.039 },
+                { id: 8, name: "Framboesa", icon: "fas fa-stroopwafel", pricePerGram: 0.037 },
+                { id: 9, name: "Pistache", icon: "fas fa-stroopwafel", pricePerGram: 0.040 },
+                { id: 10, name: "Açaí", icon: "fas fa-stroopwafel", pricePerGram: 0.037 }
+            ],
+            toppings: [
+                { id: 1, name: "Granulado", price: 1.50, icon: "fas fa-candy-cane" },
+                { id: 2, name: "Calda Chocolate", price: 2.00, icon: "fas fa-tint" },
+                { id: 3, name: "Calda Morango", price: 2.00, icon: "fas fa-tint" },
+                { id: 4, name: "Calda Caramelo", price: 2.00, icon: "fas fa-tint" },
+                { id: 5, name: "Castanhas", price: 3.50, icon: "fas fa-peanut" },
+                { id: 6, name: "Confetes", price: 1.00, icon: "fas fa-star" },
+                { id: 7, name: "Frutas", price: 2.50, icon: "fas fa-apple-alt" },
+                { id: 8, name: "Coco Ralado", price: 1.50, icon: "fas fa-leaf" }
+            ],
+            complements: [
+                { id: 1, name: "Chantilly", price: 2.00, icon: "fas fa-cloud" },
+                { id: 2, name: "Casquinha", price: 1.50, icon: "fas fa-ice-cream" },
+                { id: 3, name: "Cobertura Extra", price: 1.50, icon: "fas fa-fill-drip" },
+                { id: 4, name: "Bala de Goma", price: 1.00, icon: "fas fa-candy" },
+                { id: 5, name: "Farofa Doce", price: 1.00, icon: "fas fa-cookie" }
+            ]
+        };
+
+        // Estado do pedido
+        let orderState = {
+            totalGrams: 150,
+            selectedFlavors: [],
+            selectedToppings: [],
+            selectedComplements: [],
+            packaging: "normal",
+            delivery: "pickup",
+            cupon: null,
+            cuponDiscount: 0
+        };
+
+        // Inicialização
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeBuilder();
+            updateOrderSummary();
+            setupHeaderAnimation();
+            setupMenuTabs();
+            setupCardapioButtons();
+
+            // Observador de interseção para animação de entrada
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, observerOptions);
+
+            // Observar elementos com classe fade-in
+            document.querySelectorAll('.fade-in').forEach(el => {
+                observer.observe(el);
+            });
+
+            // Menu mobile
+            const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+            const navLinks = document.querySelector('.nav-links');
+
+            mobileMenuBtn.addEventListener('click', function() {
+                navLinks.classList.toggle('active');
+            });
+
+            // Fechar menu ao clicar em um link
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', function() {
+                    navLinks.classList.remove('active');
+                });
+            });
+        });
+
+        // Configurar animação do header
+        function setupHeaderAnimation() {
+            const header = document.getElementById('main-header');
+            
+            window.addEventListener('scroll', function() {
+                const scrollPosition = window.scrollY;
+                
+                if (scrollPosition > 400) {
+                    header.classList.add('header-scroll-3');
+                    header.classList.remove('header-scroll-2', 'header-scroll-1');
+                } else if (scrollPosition > 200) {
+                    header.classList.add('header-scroll-2');
+                    header.classList.remove('header-scroll-1', 'header-scroll-3');
+                } else if (scrollPosition > 50) {
+                    header.classList.add('header-scroll-1');
+                    header.classList.remove('header-scroll-2', 'header-scroll-3');
+                } else {
+                    header.classList.remove('header-scroll-1', 'header-scroll-2', 'header-scroll-3');
+                }
+            });
+        }
+
+        // Configurar abas do menu
+        function setupMenuTabs() {
+            const menuTabs = document.querySelectorAll('.menu-tab');
+            
+            menuTabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    // Remover classe active de todas as abas
+                    menuTabs.forEach(t => t.classList.remove('active'));
+                    // Adicionar classe active à aba clicada
+                    this.classList.add('active');
+                    
+                    // Filtrar itens do menu (simulação)
+                    const category = this.textContent.toLowerCase();
+                    filterMenuItems(category);
+                });
+            });
+        }
+
+        // Filtrar itens do menu (simulação)
+        function filterMenuItems(category) {
+            const menuItems = document.querySelectorAll('.menu-item');
+            
+            menuItems.forEach(item => {
+                if (category === 'todos') {
+                    item.style.display = 'block';
+                } else if (category === 'mais populares') {
+                    const hasPopularBadge = item.querySelector('.badge-popular');
+                    item.style.display = hasPopularBadge ? 'block' : 'none';
+                } else {
+                    // Simulação para outras categorias
+                    item.style.display = 'block';
+                }
+            });
+        }
+
+        // Configurar botões do cardápio
+        function setupCardapioButtons() {
+            const addButtons = document.querySelectorAll('.add-to-builder');
+            
+            addButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const flavorId = parseInt(this.getAttribute('data-flavor-id'));
+                    addFlavorFromMenu(flavorId);
+                    
+                    // Rolar para a seção do construtor
+                    document.getElementById('construtor').scrollIntoView({ behavior: 'smooth' });
+                });
+            });
+        }
+
+        // Adicionar sabor do cardápio ao construtor
+        function addFlavorFromMenu(flavorId) {
+            const flavor = menuData.flavors.find(f => f.id === flavorId);
+            
+            if (!flavor) return;
+            
+            // Verificar se o sabor já está selecionado
+            const isAlreadySelected = orderState.selectedFlavors.some(f => f.id === flavorId);
+            
+            if (!isAlreadySelected) {
+                // Adicionar ao estado
+                orderState.selectedFlavors.push({
+                    id: flavor.id,
+                    name: flavor.name,
+                    pricePerGram: flavor.pricePerGram
+                });
+                
+                // Atualizar UI do construtor
+                const flavorCard = document.querySelector(`.flavor-card[data-id="${flavorId}"]`);
+                if (flavorCard) {
+                    flavorCard.classList.add('selected');
+                }
+                
+                // Atualizar resumo
+                updateOrderSummary();
+            }
+        }
+
+        // Inicializar o construtor
+        function initializeBuilder() {
+            // Inicializar sabores
+            const flavorsGrid = document.getElementById('flavors-grid');
+            menuData.flavors.forEach(flavor => {
+                const flavorCard = document.createElement('div');
+                flavorCard.className = 'flavor-card';
+                flavorCard.dataset.id = flavor.id;
+                
+                flavorCard.innerHTML = `
+                    <div class="flavor-image">
+                        <i class="${flavor.icon}"></i>
+                    </div>
+                    <div class="flavor-name">${flavor.name}</div>
+                    <div class="flavor-price">R$ ${flavor.pricePerGram.toFixed(3)}/g</div>
+                `;
+                
+                flavorCard.addEventListener('click', function() {
+                    this.classList.toggle('selected');
+                    toggleFlavor(flavor.id);
+                });
+                
+                flavorsGrid.appendChild(flavorCard);
+            });
+            
+            // Inicializar toppings
+            const toppingsGrid = document.getElementById('toppings-grid');
+            menuData.toppings.forEach(topping => {
+                const toppingCard = document.createElement('div');
+                toppingCard.className = 'topping-card';
+                toppingCard.dataset.id = topping.id;
+                
+                toppingCard.innerHTML = `
+                    <div class="topping-icon">
+                        <i class="${topping.icon}"></i>
+                    </div>
+                    <div class="topping-info">
+                        <div class="topping-name">${topping.name}</div>
+                        <div class="topping-price">R$ ${topping.price.toFixed(2)}</div>
+                    </div>
+                `;
+                
+                toppingCard.addEventListener('click', function() {
+                    this.classList.toggle('selected');
+                    toggleTopping(topping.id);
+                });
+                
+                toppingsGrid.appendChild(toppingCard);
+            });
+            
+            // Inicializar complementos
+            const complementsGrid = document.getElementById('complements-grid');
+            menuData.complements.forEach(complement => {
+                const complementCard = document.createElement('div');
+                complementCard.className = 'complement-card';
+                complementCard.dataset.id = complement.id;
+                complementCard.dataset.quantity = 0;
+                
+                complementCard.innerHTML = `
+                    <div class="complement-icon">
+                        <i class="${complement.icon}"></i>
+                    </div>
+                    <div class="complement-info">
+                        <div class="complement-name">${complement.name}</div>
+                        <div class="complement-price">R$ ${complement.price.toFixed(2)}</div>
+                        <div class="complement-quantity">
+                            <div class="quantity-btn minus">-</div>
+                            <div class="quantity-value">0</div>
+                            <div class="quantity-btn plus">+</div>
+                        </div>
+                    </div>
+                `;
+                
+                const minusBtn = complementCard.querySelector('.minus');
+                const plusBtn = complementCard.querySelector('.plus');
+                const quantityValue = complementCard.querySelector('.quantity-value');
+                
+                minusBtn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    let quantity = parseInt(complementCard.dataset.quantity);
+                    if (quantity > 0) {
+                        quantity--;
+                        complementCard.dataset.quantity = quantity;
+                        quantityValue.textContent = quantity;
+                        
+                        if (quantity === 0) {
+                            complementCard.classList.remove('selected');
+                        }
+                        
+                        updateComplement(complement.id, quantity);
+                    }
+                });
+                
+                plusBtn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    let quantity = parseInt(complementCard.dataset.quantity);
+                    quantity++;
+                    complementCard.dataset.quantity = quantity;
+                    quantityValue.textContent = quantity;
+                    
+                    if (quantity > 0) {
+                        complementCard.classList.add('selected');
+                    }
+                    
+                    updateComplement(complement.id, quantity);
+                });
+                
+                complementCard.addEventListener('click', function() {
+                    let quantity = parseInt(this.dataset.quantity);
+                    if (quantity === 0) {
+                        quantity = 1;
+                        this.dataset.quantity = quantity;
+                        quantityValue.textContent = quantity;
+                        this.classList.add('selected');
+                        updateComplement(complement.id, quantity);
+                    }
+                });
+                
+                complementsGrid.appendChild(complementCard);
+            });
+            
+            // Event listeners para gramatura - CORRIGIDO
+            const gramSlider = document.getElementById('gram-slider');
+            const gramValue = document.getElementById('gram-value');
+            const gramPresets = document.querySelectorAll('.gram-preset');
+            
+            gramSlider.addEventListener('input', function() {
+                const value = this.value;
+                gramValue.textContent = `${value}g`;
+                orderState.totalGrams = parseInt(value);
+                updateOrderSummary();
+                
+                // Atualizar presets ativos
+                gramPresets.forEach(preset => {
+                    if (parseInt(preset.dataset.grams) === parseInt(value)) {
+                        preset.classList.add('active');
+                    } else {
+                        preset.classList.remove('active');
+                    }
+                });
+            });
+            
+            gramPresets.forEach(preset => {
+                preset.addEventListener('click', function() {
+                    // Remover classe active de todos
+                    gramPresets.forEach(p => p.classList.remove('active'));
+                    // Adicionar classe active ao clicado
+                    this.classList.add('active');
+                    
+                    const grams = parseInt(this.dataset.grams);
+                    gramValue.textContent = `${grams}g`;
+                    gramSlider.value = grams;
+                    orderState.totalGrams = grams;
+                    updateOrderSummary();
+                });
+            });
+            
+            // Event listeners para embalagem
+            const packagingOptions = document.querySelectorAll('.packaging-option');
+            packagingOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    packagingOptions.forEach(o => o.classList.remove('selected'));
+                    this.classList.add('selected');
+                    orderState.packaging = this.dataset.packaging;
+                    updateOrderSummary();
+                });
+            });
+            
+            // Event listeners para entrega
+            const deliveryOptions = document.querySelectorAll('.delivery-option');
+            deliveryOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    deliveryOptions.forEach(o => o.classList.remove('selected'));
+                    this.classList.add('selected');
+                    orderState.delivery = this.dataset.delivery;
+                    updateOrderSummary();
+                });
+            });
+            
+            // Event listener para cupom
+            document.getElementById('apply-cupon').addEventListener('click', applyCupon);
+            
+            // Event listener para checkout
+            document.getElementById('checkout-btn').addEventListener('click', processCheckout);
+            
+            // Event listener para botão WhatsApp
+            document.querySelector('.whatsapp-float').addEventListener('click', sendToWhatsApp);
+        }
+
+        // Alternar sabor
+        function toggleFlavor(flavorId) {
+            const index = orderState.selectedFlavors.findIndex(f => f.id === flavorId);
+            
+            if (index >= 0) {
+                orderState.selectedFlavors.splice(index, 1);
+            } else {
+                const flavor = menuData.flavors.find(f => f.id === flavorId);
+                orderState.selectedFlavors.push({
+                    id: flavorId,
+                    name: flavor.name,
+                    pricePerGram: flavor.pricePerGram
+                });
+            }
+            
+            updateOrderSummary();
+        }
+
+        // Alternar topping
+        function toggleTopping(toppingId) {
+            const index = orderState.selectedToppings.findIndex(t => t.id === toppingId);
+            
+            if (index >= 0) {
+                orderState.selectedToppings.splice(index, 1);
+            } else {
+                const topping = menuData.toppings.find(t => t.id === toppingId);
+                orderState.selectedToppings.push(topping);
+            }
+            
+            updateOrderSummary();
+        }
+
+        // Atualizar complemento
+        function updateComplement(complementId, quantity) {
+            const index = orderState.selectedComplements.findIndex(c => c.id === complementId);
+            
+            if (index >= 0) {
+                if (quantity === 0) {
+                    orderState.selectedComplements.splice(index, 1);
+                } else {
+                    orderState.selectedComplements[index].quantity = quantity;
+                }
+            } else if (quantity > 0) {
+                const complement = menuData.complements.find(c => c.id === complementId);
+                orderState.selectedComplements.push({
+                    ...complement,
+                    quantity: quantity
+                });
+            }
+            
+            updateOrderSummary();
+        }
+
+        // Aplicar cupom
+        function applyCupon() {
+            const cuponInput = document.getElementById('cupon-input');
+            const cuponMessage = document.getElementById('cupon-message');
+            const cuponCode = cuponInput.value.trim().toUpperCase();
+            
+            // Cupons válidos (em um sistema real, isso viria de uma API)
+            const validCupons = {
+                'PRIMEIRA10': 0.1, // 10% de desconto
+                'GELATO20': 0.2,   // 20% de desconto
+                'SORVETE5': 0.05   // 5% de desconto
+            };
+            
+            if (validCupons[cuponCode]) {
+                orderState.cupon = cuponCode;
+                orderState.cuponDiscount = validCupons[cuponCode];
+                cuponMessage.textContent = 'Cupom aplicado com sucesso!';
+                cuponMessage.className = 'cupon-message success';
+            } else {
+                orderState.cupon = null;
+                orderState.cuponDiscount = 0;
+                cuponMessage.textContent = 'Cupom inválido ou expirado.';
+                cuponMessage.className = 'cupon-message error';
+            }
+            
+            updateOrderSummary();
+        }
+
+        // Atualizar resumo do pedido
+        function updateOrderSummary() {
+            // Calcular preço dos sabores
+            const flavorsPrice = orderState.selectedFlavors.reduce((sum, flavor) => {
+                return sum + (orderState.totalGrams * flavor.pricePerGram);
+            }, 0);
+            
+            // Calcular preço dos toppings
+            const toppingsPrice = orderState.selectedToppings.reduce((sum, topping) => {
+                return sum + topping.price;
+            }, 0);
+            
+            // Calcular preço dos complementos
+            const complementsPrice = orderState.selectedComplements.reduce((sum, complement) => {
+                return sum + (complement.price * complement.quantity);
+            }, 0);
+            
+            // Calcular preço da embalagem
+            const packagingPrice = orderState.packaging === 'premium' ? 2.50 : 0;
+            
+            // Calcular subtotal
+            const subtotal = flavorsPrice + toppingsPrice + complementsPrice + packagingPrice;
+            
+            // Calcular taxa de entrega
+            const deliveryPrice = orderState.delivery === 'delivery' ? 8.00 : 0;
+            
+            // Calcular desconto
+            const discountAmount = subtotal * orderState.cuponDiscount;
+            
+            // Calcular total
+            const total = subtotal + deliveryPrice - discountAmount;
+            
+            // Atualizar UI
+            document.getElementById('flavors-price').textContent = `R$ ${flavorsPrice.toFixed(2)}`;
+            document.getElementById('toppings-price').textContent = `R$ ${toppingsPrice.toFixed(2)}`;
+            document.getElementById('complements-price').textContent = `R$ ${complementsPrice.toFixed(2)}`;
+            document.getElementById('packaging-price').textContent = `R$ ${packagingPrice.toFixed(2)}`;
+            document.getElementById('subtotal-price').textContent = `R$ ${subtotal.toFixed(2)}`;
+            document.getElementById('delivery-price').textContent = `R$ ${deliveryPrice.toFixed(2)}`;
+            document.getElementById('discount-price').textContent = `- R$ ${discountAmount.toFixed(2)}`;
+            document.getElementById('total-price').textContent = `R$ ${total.toFixed(2)}`;
+            
+            // Atualizar gramas totais dos sabores
+            const totalFlavorGrams = orderState.selectedFlavors.length > 0 ? orderState.totalGrams : 0;
+            document.querySelector('#flavors-price').previousElementSibling.textContent = `Sabores (${totalFlavorGrams}g):`;
+        }
+
+        // Processar checkout
+        function processCheckout() {
+            if (orderState.selectedFlavors.length === 0) {
+                alert('Por favor, selecione pelo menos um sabor de sorvete.');
+                return;
+            }
+            
+            // Em um sistema real, aqui seria a integração com o gateway de pagamento
+            // Por enquanto, vamos enviar para o WhatsApp
+            sendToWhatsApp();
+        }
+
+        // Enviar pedido para WhatsApp
+        function sendToWhatsApp() {
+            if (orderState.selectedFlavors.length === 0) {
+                alert('Por favor, selecione pelo menos um sabor de sorvete.');
+                return;
+            }
+            
+            // Construir mensagem
+            let message = "Olá, gostaria de fazer um pedido:\n\n";
+            
+            // Sabores
+            message += "*Sabores:*\n";
+            orderState.selectedFlavors.forEach(flavor => {
+                message += `- ${flavor.name}\n`;
+            });
+            
+            // Toppings
+            if (orderState.selectedToppings.length > 0) {
+                message += "\n*Toppings:*\n";
+                orderState.selectedToppings.forEach(topping => {
+                    message += `- ${topping.name}\n`;
+                });
+            }
+            
+            // Complementos
+            if (orderState.selectedComplements.length > 0) {
+                message += "\n*Complementos:*\n";
+                orderState.selectedComplements.forEach(complement => {
+                    message += `- ${complement.name} (${complement.quantity}x)\n`;
+                });
+            }
+            
+            // Embalagem
+            message += `\n*Embalagem:* ${orderState.packaging === 'premium' ? 'Premium' : 'Normal'}\n`;
+            
+            // Entrega
+            message += `*Entrega:* ${orderState.delivery === 'delivery' ? 'Entregar no endereço' : 'Retirar na loja'}\n`;
+            
+            // Resumo de preços
+            const flavorsPrice = orderState.selectedFlavors.reduce((sum, flavor) => {
+                return sum + (orderState.totalGrams * flavor.pricePerGram);
+            }, 0);
+            const toppingsPrice = orderState.selectedToppings.reduce((sum, topping) => sum + topping.price, 0);
+            const complementsPrice = orderState.selectedComplements.reduce((sum, complement) => sum + (complement.price * complement.quantity), 0);
+            const packagingPrice = orderState.packaging === 'premium' ? 2.50 : 0;
+            const subtotal = flavorsPrice + toppingsPrice + complementsPrice + packagingPrice;
+            const deliveryPrice = orderState.delivery === 'delivery' ? 8.00 : 0;
+            const discountAmount = subtotal * orderState.cuponDiscount;
+            const total = subtotal + deliveryPrice - discountAmount;
+            
+            message += `\n*Resumo do Pedido:*\n`;
+            message += `Sabores (${orderState.totalGrams}g): R$ ${flavorsPrice.toFixed(2)}\n`;
+            message += `Toppings: R$ ${toppingsPrice.toFixed(2)}\n`;
+            message += `Complementos: R$ ${complementsPrice.toFixed(2)}\n`;
+            message += `Embalagem: R$ ${packagingPrice.toFixed(2)}\n`;
+            
+            if (orderState.cupon) {
+                message += `Cupom (${orderState.cupon}): -R$ ${discountAmount.toFixed(2)}\n`;
+            }
+            
+            message += `Entrega: R$ ${deliveryPrice.toFixed(2)}\n`;
+            message += `*Total: R$ ${total.toFixed(2)}*\n\n`;
+            
+            message += "Por favor, confirme este pedido.";
+            
+            // Codificar mensagem para URL
+            const encodedMessage = encodeURIComponent(message);
+            
+            // Número da sorveteria (substitua pelo número real)
+            const phoneNumber = "5511999999999";
+            
+            // Abrir WhatsApp
+            window.open(`https://wa.me/${phoneNumber}?text=${encodedMessage}`, '_blank');
+        }
+    </script>
+</body>
+</html>
